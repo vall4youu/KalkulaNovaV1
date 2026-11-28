@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Ilmiah Neon Interaktif</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- Kalkulator Utama -->
+  <div class="calculator" id="calcPanel">
+    <div class="top-bar">
+      <div class="badges">
+        <span class="badge active" id="degBadge" onclick="toggleAngleMode()">DEG</span>
+        <span class="badge" id="memIndicator" style="display:none;">M</span>
+      </div>
+      <button class="copy-btn" id="copyBtn" onclick="copyResult()">Salin Hasil</button>
+    </div>
+
+    <div class="display-box">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <!-- Tombol Memori -->
+    <div class="memory-row">
+      <button class="key" onclick="memoryAction('MC')">MC</button>
+      <button class="key" onclick="memoryAction('MR')">MR</button>
+      <button class="key" onclick="memoryAction('M+')">M+</button>
+      <button class="key" onclick="memoryAction('M-')">M-</button>
+      <button class="key" onclick="insertToken('Ans')">Ans</button>
+    </div>
+
+    <!-- Tombol Ilmiah & Angka -->
+    <div class="keypad" id="keypad">
+      <!-- Baris 1 -->
+      <button class="key sci" id="btn2nd" onclick="toggleSecond()">2nd</button>
+      <button class="key sci" onclick="insertFunc('sin(', 'asin(')" data-primary="sin" data-second="sin⁻¹">sin</button>
+      <button class="key sci" onclick="insertFunc('cos(', 'acos(')" data-primary="cos" data-second="cos⁻¹">cos</button>
+      <button class="key sci" onclick="insertFunc('tan(', 'atan(')" data-primary="tan" data-second="tan⁻¹">tan</button>
+      <button class="key danger" onclick="clearAll()">AC</button>
+      <button class="key danger" onclick="backspace()">⌫</button>
+
+      <!-- Baris 2 -->
+      <button class="key sci" onclick="insertFunc('log(', '10^(')" data-primary="log" data-second="10ˣ">log</button>
+      <button class="key sci" onclick="insertFunc('ln(', 'e^(')" data-primary="ln" data-second="eˣ">ln</button>
+      <button class="key sci" onclick="insertToken('(')">(</button>
+      <button class="key sci" onclick="insertToken(')')">)</button>
+      <button class="key sci" onclick="insertToken('%')">%</button>
+      <button class="key op" onclick="insertToken('÷')">÷</button>
+
+      <!-- Baris 3 -->
+      <button class="key sci" onclick="insertFunc('√(', '³√(')" data-primary="√" data-second="³√">√</button>
+      <button class="key sci" onclick="insertPower('^2', '^3')" data-primary="x²" data-second="x³">x²</button>
+      <button class="key" onclick="insertToken('7')">7</button>
+      <button class="key" onclick="insertToken('8')">8</button>
+      <button class="key" onclick="insertToken('9')">9</button>
+      <button class="key op" onclick="insertToken('×')">×</button>
+
+      <!-- Baris 4 -->
+      <button class="key sci" onclick="insertToken('^')">xʸ</button>
+      <button class="key sci" onclick="insertToken('!')">n!</button>
+      <button class="key" onclick="insertToken('4')">4</button>
+      <button class="key" onclick="insertToken('5')">5</button>
+      <button class="key" onclick="insertToken('6')">6</button>
+      <button class="key op" onclick="insertToken('-')">−</button>
+
+      <!-- Baris 5 -->
+      <button class="key sci" onclick="insertToken('π')">π</button>
+      <button class="key sci" onclick="insertToken('e')">e</button>
+      <button class="key" onclick="insertToken('1')">1</button>
+      <button class="key" onclick="insertToken('2')">2</button>
+      <button class="key" onclick="insertToken('3')">3</button>
+      <button class="key op" onclick="insertToken('+')">+</button>
+
+      <!-- Baris 6 -->
+      <button class="key sci" onclick="insertToken('abs(')">|x|</button>
+      <button class="key sci" onclick="toggleSign()">±</button>
+      <button class="key" onclick="insertToken('0')">0</button>
+      <button class="key" onclick="insertToken('.')">.</button>
+      <button class="key sci" onclick="insertToken('E')">EXP</button>
+      <button class="key equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <!-- Panel Riwayat -->
+  <div class="history-panel">
+    <div class="history-header">
+      <h3>Riwayat Perhitungan</h3>
+      <button class="clear-history" onclick="clearHistory()">Hapus</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="empty-history">Belum ada riwayat perhitungan.</div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
