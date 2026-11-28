@@ -1,0 +1,353 @@
+:root {
+  --bg-dark: #090d16;
+  --panel-bg: rgba(17, 24, 39, 0.78);
+  --btn-bg: rgba(30, 41, 59, 0.65);
+  --btn-hover: rgba(51, 65, 85, 0.85);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-glow: #00f5d4;
+  --accent-secondary: #8b5cf6;
+  --border-glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.18), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.15), transparent 35%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Container Utama */
+.app-wrapper {
+  display: flex;
+  gap: 20px;
+  max-width: 960px;
+  width: 100%;
+  align-items: stretch;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Panel Kalkulator */
+.calculator {
+  flex: 1 1 520px;
+  max-width: 600px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 0 35px -5px var(--accent-glow), 0 20px 40px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bar Status Atas */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.badge.active {
+  background: var(--accent-glow);
+  color: #090d16;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  padding: 4px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: 0.2s;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Layar Tampilan */
+.display-box {
+  background: rgba(9, 13, 22, 0.75);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  text-align: right;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.expression {
+  font-size: 1rem;
+  color: var(--text-muted);
+  min-height: 24px;
+  word-break: break-all;
+  letter-spacing: 0.5px;
+}
+
+.result {
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-all;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+  transition: color 0.3s ease;
+}
+
+/* Bar Memori */
+.memory-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* Grid Tombol Utama */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+}
+
+button.key {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  background: var(--btn-bg);
+  color: var(--text-main);
+  padding: 13px 6px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.memory-row button.key {
+  padding: 8px 4px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+button.key:hover {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+button.key:active {
+  transform: scale(0.94);
+}
+
+/* Variasi Warna Kategori Tombol */
+button.key.sci {
+  color: #67e8f9;
+  background: rgba(14, 116, 144, 0.2);
+}
+
+button.key.op {
+  color: #c084fc;
+  background: rgba(107, 33, 168, 0.22);
+  font-size: 1.15rem;
+}
+
+button.key.danger {
+  color: #fb7185;
+  background: rgba(159, 18, 57, 0.25);
+}
+
+button.key.equal {
+  background: linear-gradient(135deg, #00f5d4, #8b5cf6);
+  color: #090d16;
+  font-weight: 800;
+  font-size: 1.25rem;
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.4);
+}
+
+button.key.toggle-active {
+  background: linear-gradient(135deg, #f43f5e, #f59e0b);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.5);
+}
+
+/* Efek Gelombang Ripple Warna-Warni */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Partikel Percikan Warna-Warni */
+.sparkle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: sparkle-fly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkle-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Panel Riwayat */
+.history-panel {
+  flex: 1 1 260px;
+  max-width: 320px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  max-height: 560px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-glass);
+  margin-bottom: 12px;
+}
+
+.history-header h3 {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.clear-history {
+  background: transparent;
+  border: none;
+  color: #fb7185;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 5px;
+}
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: right;
+}
+
+.history-item:hover {
+  border-color: var(--accent-glow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.history-exp {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.history-res {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-glow);
+}
+
+.empty-history {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .keypad {
+    gap: 6px;
+  }
+  button.key {
+    padding: 12px 4px;
+    font-size: 0.88rem;
+  }
+  .history-panel {
+    max-width: 600px;
+    max-height: 260px;
+  }
+}
